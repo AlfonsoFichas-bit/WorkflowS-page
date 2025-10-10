@@ -1,0 +1,37 @@
+deno task dev                                       in pwsh at 10:28:22
+Task dev vite
+
+  VITE v7.1.9  ready in 1941 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+GET http://127.0.0.1:5173/dashboard/projects
+GET http://127.0.0.1:5173/dashboard/projects/new
+Error: Non-JSX element passed to: ctx.render()
+    at Context.render (deno::0::https://jsr.io/@fresh/core/2.1.1/src/context.ts:71:186)
+    at GET (C:/Users/BugaPunks/TGZ/WorkflowS-page/routes/dashboard/projects/new.tsx:11:2082)
+    at eval (deno::0::https://jsr.io/@fresh/core/2.1.1/src/segments.ts:13:2431)
+    at NoopContextManager.with (C:/Users/BugaPunks/TGZ/WorkflowS-page/node_modules/.deno/@opentelemetry+api@1.9.0/node_modules/@opentelemetry/api/build/src/context/NoopContextManager.js:22:423)
+    at ContextAPI.with (C:/Users/BugaPunks/TGZ/WorkflowS-page/node_modules/.deno/@opentelemetry+api@1.9.0/node_modules/@opentelemetry/api/build/src/api/context.js:39:78)
+    at NoopTracer.startActiveSpan (C:/Users/BugaPunks/TGZ/WorkflowS-page/node_modules/.deno/@opentelemetry+api@1.9.0/node_modules/@opentelemetry/api/build/src/trace/NoopTracer.js:28:915)
+    at ProxyTracer.startActiveSpan (C:/Users/BugaPunks/TGZ/WorkflowS-page/node_modules/.deno/@opentelemetry+api@1.9.0/node_modules/@opentelemetry/api/build/src/trace/ProxyTracer.js:24:330)
+    at renderRoute (deno::0::https://jsr.io/@fresh/core/2.1.1/src/segments.ts:13:2190)
+    at eval (deno::0::https://jsr.io/@fresh/core/2.1.1/src/commands.ts:21:3400)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async segmentMiddleware (deno::0::https://jsr.io/@fresh/core/2.1.1/src/segments.ts:13:1289)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async segmentMiddleware (deno::0::https://jsr.io/@fresh/core/2.1.1/src/segments.ts:13:1289)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async eval (C:/Users/BugaPunks/TGZ/WorkflowS-page/main.ts:6:144)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async freshServeStaticFiles (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/static_files.ts:27:14)
+    at async Context.fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async segmentMiddleware (deno::0::https://jsr.io/@fresh/core/2.1.1/src/segments.ts:13:1289)
+    at async fn (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:453)
+    at async eval (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:686)
+    at async runMiddlewares (deno::0::https://jsr.io/@fresh/core/2.1.1/src/middlewares/mod.ts:6:55)
+    at async Object.eval [as fetch] (deno::0::https://jsr.io/@fresh/core/2.1.1/src/app.ts:67:836)
+    at async https://jsr.io/@fresh/plugin-vite/1.0.4/src/plugins/dev_server.ts:76:26

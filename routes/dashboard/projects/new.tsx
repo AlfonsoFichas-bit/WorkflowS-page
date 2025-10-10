@@ -20,26 +20,6 @@ function parseCookies(header: string | null): Record<string, string> {
 }
 
 export const handler = define.handlers({
-  GET(ctx) {
-    const cookies = parseCookies(ctx.req.headers.get("cookie"));
-    const token = cookies[COOKIE_TOKEN_NAME];
-    if (!token) {
-      return new Response(null, { status: 302, headers: { Location: "/login" } });
-    }
-
-    const claims = decodeJwtPayload(token) as Record<string, unknown> | null ?? {};
-    const name = String(claims?.nam ?? claims?.name ?? "Usuario");
-    const role = String(claims?.rol ?? claims?.role ?? "user");
-    const user = {
-      name,
-      email: String(claims?.email ?? "user@example.com"),
-      role,
-      formattedRole: role.charAt(0).toUpperCase() + role.slice(1),
-    };
-
-    return ctx.render({ user });
-  },
-
   async POST(ctx) {
     const cookies = parseCookies(ctx.req.headers.get("cookie"));
     const token = cookies[COOKIE_TOKEN_NAME];
@@ -77,8 +57,20 @@ export const handler = define.handlers({
 });
 
 export default define.page(function NewProjectPage(ctx) {
-  const { user } = ctx.data as {
-    user: { name: string; email: string; role: string; formattedRole: string };
+  const cookies = parseCookies(ctx.req.headers.get("cookie"));
+  const token = cookies[COOKIE_TOKEN_NAME];
+  if (!token) {
+    return new Response(null, { status: 302, headers: { Location: "/login" } });
+  }
+
+  const claims = decodeJwtPayload(token) as Record<string, unknown> | null ?? {};
+  const name = String(claims?.nam ?? claims?.name ?? "Usuario");
+  const role = String(claims?.rol ?? claims?.role ?? "user");
+  const user = {
+    name,
+    email: String(claims?.email ?? "user@example.com"),
+    role,
+    formattedRole: role.charAt(0).toUpperCase() + role.slice(1),
   };
 
   const url = new URL(ctx.req.url);

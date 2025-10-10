@@ -51,11 +51,10 @@ export default function AppLayout({ user, navItems, breadcrumbs, children }: App
     return (
         <div class="min-h-screen bg-gray-50">
             {/* Sidebar - will be refactored to accept props */}
-            <SidebarIsland 
-                user={user} 
-                navItems={navItems} 
-                isCollapsed={isCollapsed} 
-                setCollapsed={setIsCollapsed} 
+            <SidebarIsland
+                user={user}
+                navItems={navItems}
+                isCollapsed={isCollapsed}
                 isMobileOpen={isMobileMenuOpen}
                 onClose={() => setMobileMenuOpen(false)}
             />

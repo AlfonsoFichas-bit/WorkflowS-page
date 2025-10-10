@@ -11,7 +11,7 @@ _fresh/
 node_modules/
 vendor/
 # Logs
-*.txt
+# *.txt
 
 # Folders
 .vscode/

@@ -20,18 +20,19 @@ function parseCookies(header: string | null): Record<string, string> {
   return out;
 }
 
-export default define.page(async function Dashboard(ctx) {
+interface JwtPayload {
+  nam?: string;
+  name?: string;
+  rol?: string;
+  role?: string;
+  sub?: string;
+  email?: string;
+}
+
+export default define.page(function Dashboard(ctx) {
   const cookies = parseCookies(ctx.req.headers.get("cookie"));
   const token = cookies[COOKIE_TOKEN_NAME];
-  let projectsCount = 0;
-  if (token) {
-    try {
-      const projects = await getProjects(token);
-      projectsCount = projects.length;
-    } catch (error) {
-      console.error("Error fetching projects count:", error);
-    }
-  }
+  const projectsCount = 0; // TODO: fetch dynamically
   const claims = decodeJwtPayload(token) ?? {};
 
   const name = String((claims?.nam ?? claims?.name ?? "Usuario"));
