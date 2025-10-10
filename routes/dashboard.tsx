@@ -1,7 +1,6 @@
 import { Head } from "fresh/runtime";
 import { define } from "../utils.ts";
 import { decodeJwtPayload, COOKIE_TOKEN_NAME } from "../lib/auth.ts";
-import { getProjects } from "../lib/projects.ts";
 import StatCard from "../components/StatCard.tsx";
 import AppLayout from "../islands/AppLayout.tsx"; // Use the new AppLayout
 import type { NavItem, BreadcrumbItem } from "../islands/AppLayout.tsx"; // Import types
@@ -33,7 +32,7 @@ export default define.page(function Dashboard(ctx) {
   const cookies = parseCookies(ctx.req.headers.get("cookie"));
   const token = cookies[COOKIE_TOKEN_NAME];
   const projectsCount = 0; // TODO: fetch dynamically
-  const claims = decodeJwtPayload(token) ?? {};
+  const claims: JwtPayload = decodeJwtPayload(token) ?? {};
 
   const name = String((claims?.nam ?? claims?.name ?? "Usuario"));
   const role = String((claims?.rol ?? claims?.role ?? "user"));
