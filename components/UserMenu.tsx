@@ -1,6 +1,6 @@
 import type { FunctionComponent } from "preact";
 import { useState } from "preact/hooks";
-import MaterialSymbol from "./MaterialSymbol.tsx";
+import { UserMenuItems } from "./UserMenuItems.tsx";
 
 interface User {
     name: string;
@@ -26,6 +26,7 @@ export const UserMenu: FunctionComponent<UserMenuProps> = ({ user }) => {
     return (
         <div class="relative">
             <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 class="flex items-center gap-2 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
             >
@@ -40,8 +41,6 @@ export const UserMenu: FunctionComponent<UserMenuProps> = ({ user }) => {
                     role="menu"
                     aria-orientation="vertical"
                 >
-import { UserMenuItems } from "./UserMenuItems.tsx";
-
                     <div class="py-1" role="none">
                         <div class="px-4 py-2 border-b">
                             <p class="text-sm font-medium text-gray-900 truncate">{user.name}</p>

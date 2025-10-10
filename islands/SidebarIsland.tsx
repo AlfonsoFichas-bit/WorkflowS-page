@@ -10,16 +10,13 @@ interface SidebarProps {
     user: User;
     navItems: NavItem[];
     isCollapsed: boolean;
-    setCollapsed: (isCollapsed: boolean) => void;
     isMobileOpen: boolean;
     onClose: () => void;
 }
 
 const SidebarContent: FunctionComponent<Omit<SidebarProps, 'isMobileOpen' | 'onClose'>> = (
-    { user, navItems, isCollapsed, setCollapsed }
+    { user, navItems, isCollapsed }
 ) => {
-    const getInitials = (name: string) => name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-
     return (
         <div
             class={cn(
@@ -70,7 +67,6 @@ export default function SidebarIsland({
     user,
     navItems,
     isCollapsed,
-    setCollapsed,
     isMobileOpen,
     onClose,
 }: SidebarProps) {
@@ -83,11 +79,10 @@ export default function SidebarIsland({
                     <div class="absolute inset-0 bg-black/50" onClick={onClose} />
                     {/* Sidebar Content */}
                     <div class="relative h-full w-64">
-                        <SidebarContent 
+                        <SidebarContent
                             user={user}
                             navItems={navItems}
                             isCollapsed={false} // Mobile is never collapsed
-                            setCollapsed={() => {}} // No-op on mobile
                         />
                     </div>
                 </div>
@@ -95,11 +90,10 @@ export default function SidebarIsland({
 
             {/* Desktop Sidebar */}
             <div class="hidden lg:block fixed inset-y-0 left-0 z-30">
-                <SidebarContent 
+                <SidebarContent
                     user={user}
                     navItems={navItems}
                     isCollapsed={isCollapsed}
-                    setCollapsed={setCollapsed}
                 />
             </div>
         </>
