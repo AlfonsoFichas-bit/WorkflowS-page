@@ -1,6 +1,7 @@
 import { Head } from "fresh/runtime";
 import { define } from "../utils.ts";
-import { decodeJwtPayload } from "../lib/auth.ts";
+import { decodeJwtPayload, COOKIE_TOKEN_NAME } from "../lib/auth.ts";
+import { getProjects } from "../lib/projects.ts";
 import StatCard from "../components/StatCard.tsx";
 import AppLayout from "../islands/AppLayout.tsx"; // Use the new AppLayout
 import type { NavItem, BreadcrumbItem } from "../islands/AppLayout.tsx"; // Import types
@@ -19,11 +20,19 @@ function parseCookies(header: string | null): Record<string, string> {
   return out;
 }
 
-
-export default define.page(function Dashboard(ctx) {
+export default define.page(async function Dashboard(ctx) {
   const cookies = parseCookies(ctx.req.headers.get("cookie"));
-  const token = cookies["token"] ?? "";
-  const claims = (decodeJwtPayload(token) as Record<string, unknown> | null) ?? {} as Record<string, unknown>;
+  const token = cookies[COOKIE_TOKEN_NAME];
+  let projectsCount = 0;
+  if (token) {
+    try {
+      const projects = await getProjects(token);
+      projectsCount = projects.length;
+    } catch (error) {
+      console.error("Error fetching projects count:", error);
+    }
+  }
+  const claims = decodeJwtPayload(token) ?? {};
 
   const name = String((claims?.nam ?? claims?.name ?? "Usuario"));
   const role = String((claims?.rol ?? claims?.role ?? "user"));
@@ -82,11 +91,11 @@ export default define.page(function Dashboard(ctx) {
             </div>
           </div>
 
-          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <StatCard title="Proyectos" value={0} subtitle="Proyectos activos" color="blue" />
-            <StatCard title="Tareas" value={0} subtitle="Tareas asignadas" color="green" />
-            <StatCard title="Equipos" value={0} subtitle="Equipos activos" color="purple" />
-          </div>
+           <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+             <StatCard title="Proyectos" value={projectsCount} subtitle="Proyectos activos" color="blue" />
+             <StatCard title="Tareas" value={0} subtitle="Tareas asignadas" color="green" />
+             <StatCard title="Equipos" value={0} subtitle="Equipos activos" color="purple" />
+           </div>
         </div>
       </AppLayout>
     </>

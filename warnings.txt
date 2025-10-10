@@ -1,0 +1,53 @@
+deno lint                                        in pwsh at 10:08:16
+error[require-await]: Async function 'getProjects' has no 'await' expression or 'await using' declaration.
+  --> C:\Users\BugaPunks\TGZ\WorkflowS-page\lib\projects.ts:57:8
+   | 
+57 | export async function getProjects(token: string): Promise<Project[]> {
+   |        ^^^^^
+   = hint: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  docs: https://docs.deno.com/lint/rules/require-await
+
+
+error[require-await]: Async function 'getProject' has no 'await' expression or 'await using' declaration.
+  --> C:\Users\BugaPunks\TGZ\WorkflowS-page\lib\projects.ts:61:8
+   | 
+61 | export async function getProject(id: number, token: string): Promise<Project> {
+   |        ^^^^^
+   = hint: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  docs: https://docs.deno.com/lint/rules/require-await
+
+
+error[require-await]: Async function 'createProject' has no 'await' expression or 'await using' declaration.
+  --> C:\Users\BugaPunks\TGZ\WorkflowS-page\lib\projects.ts:65:8
+   |
+65 | export async function createProject(
+   |        ^^^^^
+   = hint: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  docs: https://docs.deno.com/lint/rules/require-await
+
+
+error[require-await]: Async function 'updateProject' has no 'await' expression or 'await using' declaration.
+  --> C:\Users\BugaPunks\TGZ\WorkflowS-page\lib\projects.ts:75:8
+   |
+75 | export async function updateProject(
+   |        ^^^^^
+   = hint: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  docs: https://docs.deno.com/lint/rules/require-await
+
+
+error[require-await]: Async method 'GET' has no 'await' expression or 'await using' declaration.
+  --> C:\Users\BugaPunks\TGZ\WorkflowS-page\routes\dashboard\projects\new.tsx:23:3
+   |
+23 |   async GET(ctx) {
+   |   ^^^^^
+   = hint: Remove 'async' keyword from the function or use 'await' expression or 'await using' declaration inside.
+
+  docs: https://docs.deno.com/lint/rules/require-await
+
+
+Found 5 problems
+Checked 32 files

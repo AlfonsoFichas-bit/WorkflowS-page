@@ -18,7 +18,7 @@ export const UserMenuItems: FunctionComponent = () => {
                 role="menuitem"
             >
                 <MaterialSymbol icon="logout" class="icon-sm" />
-                <span>Log out</span>
+                <span>Cerrar Sesíon</span>
             </a>
         </div>
     );
